@@ -1,0 +1,25 @@
+RewriteEngine On
+
+# Deny access to sensitive directories
+RedirectMatch 403 ^/saashrms/config/.*$
+RedirectMatch 403 ^/saashrms/includes/.*$
+RedirectMatch 403 ^/saashrms/logs/.*$
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Disable directory listing
+Options -Indexes
+
+# PHP settings
+<IfModule mod_php7.c>
+    php_flag expose_php Off
+    php_value upload_max_filesize 10M
+    php_value post_max_size 12M
+    php_value max_execution_time 300
+</IfModule>
